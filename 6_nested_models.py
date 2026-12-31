@@ -23,3 +23,7 @@ patient_dict = {'name' : 'Suyog', 'gender' : 'Male', 'age' : 23, 'address' : add
 patient1 = Pataient(**patient_dict)
 
 print(patient1)
+print(patient1.name)
+print(patient1.age)
+print(patient1.address.pin)
+print(patient1.address.city)
