@@ -1,4 +1,4 @@
-from pydantic import BaseModel, EmailStr, AnyUrl,Field ,field_validator, model_validator
+from pydantic import BaseModel, EmailStr, AnyUrl,Field ,computed_field
 from typing import List, Dict, Optional, Annotated
 
 class Patient(BaseModel):
@@ -6,10 +6,17 @@ class Patient(BaseModel):
     name: str
     email : EmailStr
     age : int
-    weight : float
+    weight : float # in kg
+    height : float # in meters
     married : bool
     allergies : List[str]
     contact_details : Dict[str,str]
+
+    @computed_field
+    @property
+    def calculate_bmi(self) -> float:
+        bmi = round(self.weight/(self.height**2),2)
+        return bmi
 
 
 
@@ -18,13 +25,15 @@ def update_patient(patient:Patient):
     print(patient.email)
     print(patient.age)
     print(patient.weight)
+    print(patient.height)
+    print('BMI: ', patient.calculate_bmi)
     print(patient.married)
     print(patient.allergies)
     print(patient.contact_details)
 
 
 
-patient_info = {'name' : 'Suyog','email' : 'abcd@hdfc.com', 'age' : '64', 'weight' : 78.6, 'married': False, 
+patient_info = {'name' : 'Suyog','email' : 'abcd@hdfc.com', 'age' : '64', 'weight' : 78.6,'height': 1.72,  'married': False, 
 'allergies' : ['peanut', 'dust'], 'contact_details' : {'phone': '1234567890', 'email' : 'personal@gmail.com', 'emergency' : '1231231231' }}
 
 patient1 = Patient(**patient_info) # validation -> type coercion -> conversion of a value from one data type to another
